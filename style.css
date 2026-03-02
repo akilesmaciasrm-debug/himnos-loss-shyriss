@@ -1,0 +1,688 @@
+html{
+    scroll-behavior: smooth;
+}
+.pagina-himnos{
+    min-height:100vh;
+}
+:root{
+    --dorado:#d4af37;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+
+/* ========================= */
+/* HERO BIENVENIDA */
+/* ========================= */
+
+.hero{
+    height:100vh;
+    background: url("Fondo-Shyris.png") center/cover no-repeat;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:3rem;
+    color:var(--dorado);
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:1.2rem;
+    color: white
+}
+
+/* BOTONES MODERNOS  */
+
+.btn{
+    padding:12px 30px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    margin:10px;
+    display:inline-block;
+    transition:0.3s;
+    
+}
+
+.primary{
+    background:var(--dorado);
+    color:black;
+}
+
+.primary:hover{
+    transform:scale(1.08);
+    
+}
+
+.secondary{
+    border:2px solid white;
+    color:white;
+}
+
+.secondary:hover{
+    background:white;
+    color:black;
+    border:2px solid white;
+    color:rgb(0, 0, 0);
+}
+
+/* ========================= */
+/* PÁGINA HIMNOS */
+/* ========================= */
+
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+header img{
+    width:120px;
+    height:auto;
+    animation:float 4s ease-in-out infinite;
+}
+
+header h1{
+    color:var(--dorado);
+}
+
+/* NAVBAR PROFESIONAL */
+nav{
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+
+    background: linear-gradient(90deg,#bb0f26,#9c1121);
+    padding: 15px 0;
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+nav a{
+    color: #d4af37;
+    margin: 0 18px;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+/* Línea animada debajo */
+nav a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #d4af37;
+    transition: 0.3s ease;
+}
+
+nav a:hover::after{
+    width: 100%;
+}
+
+.container {
+    max-width: 900px;
+    width: 90%;
+    margin: auto;
+}
+
+.card {
+    background: rgb(255, 255, 255);
+    border-radius: 25px;
+    padding: 40px;
+    margin-bottom: 50px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    transition: 0.4s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+h2{
+    text-align:center;
+    color:var(--dorado);
+    margin-bottom:20px;
+}
+
+audio{
+    width:100%;
+    margin-bottom:20px;
+}
+
+.lyrics-container{
+    max-height:300px;
+    overflow-y:auto;     /* solo scroll vertical */
+    overflow-x:hidden;   /* 🚫 oculta barra inferior */
+    text-align:center;
+}
+
+.lyrics-container .line{
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.line{
+    margin:12px 0;
+    opacity:0.4;
+    transition:0.3s;
+}
+
+.line.active{
+    opacity:1;
+    font-weight:700;
+    color:var(--dorado);
+    font-size:1.2rem;
+    transform:scale(1.05);
+}
+
+/* AUDIO MODERNO */
+audio {
+    width: 100%;
+    height: 50px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.2);
+    padding: 5px;
+    backdrop-filter: blur(10px);
+}
+
+/* Para navegadores Webkit (Chrome, Edge) */
+audio::-webkit-media-controls-panel {
+    border-radius: 30px;
+}
+
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-volume-slider {
+    filter: brightness(1.2);
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+}
+
+
+
+/* ========================= */
+/* TRANSICIONES ENTRE PÁGINAS */
+/* ========================= */
+
+.fade{
+    opacity:0;
+    animation:fadeInPage 0.8s ease forwards;
+}
+
+@keyframes fadeInPage{
+    to{ opacity:1; }
+}
+
+.fade-out{
+    opacity:1;
+    animation:fadeOutPage 0.5s ease forwards;
+}
+
+@keyframes fadeOutPage{
+    to{ opacity:0; }
+}
+
+
+
+
+/* ========================= */
+/* ANIMACIÓN ESCUDO */
+/* ========================= */
+
+@keyframes float{
+    0%{ transform:translateY(0px); }
+    50%{ transform:translateY(-10px); }
+    100%{ transform:translateY(0px); }
+}
+
+
+
+/* ========================= */
+/* PARTÍCULAS */
+/* ========================= */
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+        radial-gradient(circle, rgba(212,175,55,0.4) 1px, transparent 1px);
+    background-size: 120px 120px;
+    animation: moveParticles 40s linear infinite;
+    opacity:0.4;
+    pointer-events:none;
+}
+
+@keyframes moveParticles{
+    from { background-position: 0 0; }
+    to { background-position: 1000px 1000px; }
+}
+
+
+
+/* ================================= */
+/* COLORES FONDO INSTITUCIONALES HIMNOS */
+/* ================================= */
+
+body.pagina-himnos{
+    background:#575757;
+    color:white;
+}
+
+/* Navbar roja institucional */
+.pagina-himnos nav{
+    background:#bb0f26;
+    box-shadow:0 4px 15px rgba(153, 151, 151, 0.6);
+}
+
+/* Links dorados */
+.pagina-himnos nav a{
+    color:#d4af37;
+}
+
+
+/*ILUMINACIÓN AL ENCABEZADO */
+
+.pagina-himnos header{
+    background: linear-gradient(180deg,#e2263f,#9c1121);
+    box-shadow: inset 0 -5px 20px rgba(0, 0, 0, 0.137);
+}
+/* Títulos dorados */
+.pagina-himnos h2{
+    color:#d4af37;
+}
+
+/* Cards más elegantes */
+.pagina-himnos .card{
+    background:rgba(255, 255, 255, 0.164);
+    border:1px solid #cebdbd4d;
+    
+}
+
+/* Línea activa en DORADO institucional */
+.pagina-himnos .line.active{
+    color:#d4af37;
+    text-shadow:0 0 10px rgba(153, 144, 17, 0.616);
+    
+}
+
+/* Footer rojo */
+.pagina-himnos footer{
+    background:#9c1121;
+}
+
+
+/* LINK ACTIVO DEL MENÚ */
+
+nav a.active {
+    color: white;
+    background: #d4af37;
+    padding: 6px 15px;
+    border-radius: 20px;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(212,175,55,0.6);
+}
+
+/* BOTONES SUPERIORES */
+
+.top-buttons{
+    text-align:center;
+    margin:20px 0;
+    
+}
+
+.btn.small{
+    border:2px solid #d4af37;
+    
+}
+
+.btn.small{
+    padding:8px 18px;
+    font-size:0.9rem;
+    border-radius:20px;
+    margin:5px;
+    background: white;
+    color:rgb(255, 255, 255);
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s ease;
+
+
+
+    background: #d4af37;
+}
+
+.btn.small {
+    background: #d4af37;
+    
+}
+
+.btn.small:hover{
+    transform:scale(1.05);
+    
+}
+
+header {
+    position: relative;
+}
+
+/* BOTÓN ARRIBA IZQUIERDA */
+.btn-superior {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: white;
+    color: #c8102e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+    
+}
+
+.btn-superior:hover {
+    background: #ebc23e;
+    color: white;
+}
+
+.btn-superior:hover{
+    transform:scale(1.05);
+   
+}
+
+/* ========================= */
+/* ESTRUCTURA GENERAL */
+/* ========================= */
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding: 50px 0;
+}
+
+
+
+/* ANIMACIÓN SUAVE*/
+
+.card{
+    opacity: 0;
+    transform: translateY(30px);
+    animation: aparecer 0.8s ease forwards;
+}
+
+@keyframes aparecer{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* ========================= */
+/* RESPONSIVE PERFECTO */
+/* ========================= */
+
+@media (max-width: 768px){
+
+    header{
+        padding:40px 15px;
+    }
+
+    header h1{
+        font-size:1.5rem;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    nav{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    nav a{
+        margin:5px;
+        font-size:0.9rem;
+    }
+
+    .lyrics-container{
+        max-height:200px;
+        font-size:0.9rem;
+    }
+
+    .hero h1{
+        font-size:1.8rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+}
+
+
+
+
+
+
+.menu-toggle{
+    display:none;
+    font-size:2rem;
+    color:#d4af37;
+    cursor:pointer;
+}
+
+.nav-links{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+
+    .menu-toggle{
+        display:block;
+        text-align:center;
+        margin-bottom:10px;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+        animation:fadeMenu 0.3s ease;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+}
+
+@keyframes fadeMenu{
+    from{ opacity:0; transform:translateY(-10px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+
+
+/* Tamaño por página */
+.bandera header img{
+    width: 250px;
+}
+
+.ecuador header img{
+    width: 250px;
+}
+
+.institucional header img{
+    width: 180px;
+}
+
+.deporte header img{
+    width: 300px;
+}
+
+.quito header img{
+    width: 300px;
+}
+
+
+.logo-inicio {
+    width: 180px;
+    margin-bottom: 20px;
+    animation: fadeInLogo 1.5s ease;
+}
+
+@keyframes fadeInLogo {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PAG DE INFO*/
+
+.info-page {
+    flex: 1;
+    padding: 100px 20px;
+    background:#afafaf;
+}
+
+
+
+.info-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.info-box {
+    background: rgba(255, 255, 255, 0.226);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    border-top: 5px solid #b5121b;
+}
+
+.info-box:hover {
+    transform: translateY(-8px);
+}
+
+.info-box h3 {
+    color: #b5121b;
+    margin-bottom: 15px;
+}
+
+
+/* ENCABEZADO CON LOGO */
+
+.info-header{
+    display:flex;
+    align-items:center;
+    justify-content:center; /*  CENTRA TODO */
+    gap:20px;
+    max-width:1100px;
+    margin:0 auto 50px auto;
+    text-align:center;
+}
+
+.logo-info{
+    width:90px;
+    height:auto;
+    animation:float 4s ease-in-out infinite;
+    
+}
+
+.titulo-info{
+    margin:0;
+    font-size:2.2rem;
+    color:#b5121b;
+    text-align:left;
+}
+
+
+/* ========================= */
+/* HEADER INSTITUCIONAL FIX */
+/* ========================= */
+
+.header-principal{
+    text-align:center;
+    padding:70px 20px 60px;
+    background: linear-gradient(180deg,#e2263f,#9c1121);
+    color:white;
+    box-shadow: inset 0 -5px 20px rgba(0,0,0,0.25);
+}
+
+.header-principal img{
+    width:140px;
+    margin-bottom:15px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.header-principal h1{
+    color:#d4af37;
+    font-size:2.3rem;
+    margin:10px 0 5px;
+}
+
+.header-principal p{
+    color:white;
+    opacity:0.9;
+    font-size:1rem;
+}
